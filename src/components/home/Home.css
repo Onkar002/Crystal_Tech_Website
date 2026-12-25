@@ -1,0 +1,108 @@
+@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Semi+Condensed:wght@700&display=swap");
+
+.hero {
+  --blue: #2f6bff;
+  --ice: #a9c7ff;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 720px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px max(24px, calc((100% - 1280px) / 2)) 120px;
+  background: #06122b;
+  color: #fff;
+  font-family: Barlow, system-ui, sans-serif;
+}
+.hero-bg {
+  position: absolute; inset: 0; z-index: -2;
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0; transform: scale(1.15);
+  transition: opacity 1.2s, transform 6s ease-out;
+}
+.hero-bg.on { opacity: .35; transform: scale(1); }
+/* aluminium-frame grid */
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background:
+    linear-gradient(90deg, #06122b 15%, #06122bb3 60%, #06122b66),
+    repeating-linear-gradient(90deg, transparent 0 79px, #a9c7ff14 79px 80px);
+}
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+.hero-copy { animation: rise .8s ease-out both; }
+.hero-copy h1 {
+  font-family: "Barlow Semi Condensed", Barlow, sans-serif;
+  font-size: clamp(2.4rem, 5vw, 4.6rem);
+  line-height: 1.04;
+  font-weight: 700;
+}
+.hero-copy p { margin-top: 22px; max-width: 34rem; font-size: 1.1rem; line-height: 1.7; color: #d3ddf2; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.btn { display: inline-flex; justify-content: center; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 6px; font-weight: 600; transition: background .3s, transform .3s; }
+.btn:hover { transform: translateY(-3px); }
+.btn-main { background: var(--blue); }
+.btn-main:hover { background: #1d55e0; }
+.btn-ghost { border: 1px solid #ffffff66; }
+.btn-ghost:hover { background: #ffffff1f; }
+
+/* Auto-moving deck */
+.deck { position: relative; height: 480px; perspective: 1200px; }
+.card {
+  position: absolute; top: 0; left: 0;
+  width: 78%; height: 100%;
+  padding: 0; overflow: hidden; cursor: pointer;
+  border: 1px solid #a9c7ff66; border-radius: 18px;
+  background: #0d1f45; color: #fff;
+  box-shadow: 0 30px 60px #0009;
+  transform-origin: right center;
+  transition: transform .9s cubic-bezier(.7,0,.2,1), opacity .9s;
+}
+.card img { width: 100%; height: 100%; object-fit: cover; }
+.card span { position: absolute; inset: auto 0 0; padding: 48px 22px 18px; text-align: left; font-weight: 600; font-size: 1.15rem; background: linear-gradient(transparent, #06122bee); }
+.pos-0 { z-index: 5; transform: none; animation: float 6s ease-in-out infinite; }
+.pos-1 { z-index: 4; transform: translateX(16%) scale(.88); opacity: .75; }
+.pos-2 { z-index: 3; transform: translateX(30%) scale(.76); opacity: .45; }
+.pos-3 { z-index: 2; transform: translateX(34%) scale(.68); opacity: 0; pointer-events: none; }
+.pos-4 { z-index: 1; transform: translateX(-20%) scale(.9); opacity: 0; pointer-events: none; }
+
+.hero-controls {
+  position: absolute; bottom: 36px;
+  left: max(24px, calc((100% - 1280px) / 2));
+  right: max(24px, calc((100% - 1280px) / 2));
+  display: flex; align-items: center; gap: 10px;
+}
+.hero-controls > button { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid #ffffff55; transition: background .3s; }
+.hero-controls > button:hover { background: var(--blue); }
+.rail { flex: 1; display: flex; gap: 8px; margin-left: 14px; }
+.rail button { flex: 1; height: 24px; position: relative; }
+.rail button::before, .rail i { content: ""; position: absolute; top: 10px; left: 0; height: 4px; width: 100%; border-radius: 4px; }
+.rail button::before { background: #ffffff33; }
+.rail button.done::before { background: var(--ice); }
+.rail i { background: var(--blue); transform-origin: left; animation: fill 5s linear forwards; }
+.hero.is-paused .rail i, .hero.is-paused .pos-0 { animation-play-state: paused; }
+.hero button:focus-visible, .hero a:focus-visible { outline: 3px solid var(--ice); outline-offset: 3px; }
+
+@keyframes fill { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+@keyframes float { 50% { translate: 0 -12px; } }
+
+@media (max-width: 900px) {
+  .hero { min-height: 0; padding-top: 48px; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .deck { height: clamp(220px, 55vw, 420px); }
+}
+@media (max-width: 480px) {
+  .hero-copy h1 { font-size: 2.2rem; }
+  .hero-actions .btn { width: 100%; }
+  .rail { gap: 4px; margin-left: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero *, .hero-bg { animation: none !important; transition: none !important; }
+  .rail i { transform: none; }
+}

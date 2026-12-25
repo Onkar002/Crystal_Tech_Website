@@ -1,85 +1,135 @@
-
-import React from "react";
-import { ArrowRight, Settings, ShieldCheck, Truck } from "lucide-react";
+import React, { useState, useRef } from "react";
+import { ArrowRight, Settings, ShieldCheck, Truck, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
+import "./Home.css";
+import slide1 from "../../assets/slide1.jpg";
+import slide2 from "../../assets/slide2.jpg";
+import slide3 from "../../assets/slide3.jpg";
+import slide4 from "../../assets/slide4.jpg";
+import slide5 from "../../assets/slide5.jpg";
+
+const slides = [
+  { image: slide1, name: "Precision engineering", title: "Precision Engineering for Modern Industries", description: "Discover high-quality aluminium profiles, automation systems and precision-engineered industrial components." },
+  { image: slide2, name: "Manufacturing", title: "Advanced Industrial Manufacturing Solutions", description: "Reliable industrial components designed to improve productivity, precision and performance." },
+  { image: slide3, name: "Aluminium profiles", title: "Build Better with Aluminium Profiles", description: "Explore durable aluminium extrusion profiles for machine frames, workstations and industrial applications." },
+  { image: slide4, name: "Automation parts", title: "Precision Components. Powerful Performance.", description: "Innovative engineering components for modern automation and industrial applications." },
+  { image: slide5, name: "Linear motion", title: "Your Partner in Industrial Innovation", description: "From linear motion systems to industrial accessories, find dependable solutions for every requirement." },
+];
+
+const features = [
+  { icon: Settings, title: "Quality Products", description: "Precision-engineered aluminium profiles and industrial components built for excellent performance." },
+  { icon: ShieldCheck, title: "Reliable Solutions", description: "Dependable products and solutions designed to meet modern industrial requirements." },
+  { icon: Truck, title: "Fast Support", description: "Dedicated customer assistance to help you find the right products for your applications." },
+];
 
 const Home = () => {
-  const features = [
-    {
-      icon: Settings,
-      title: "Quality Products",
-      description: "Precision-engineered industrial components.",
-    },
-    {
-      icon: ShieldCheck,
-      title: "Reliable Solutions",
-      description: "Products designed for dependable performance.",
-    },
-    {
-      icon: Truck,
-      title: "Fast Support",
-      description: "Dedicated assistance for your requirements.",
-    },
-  ];
+  const [current, setCurrent] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [hover, setHover] = useState(false);
+  const startX = useRef(null);
+  const total = slides.length;
+  const go = (step) => setCurrent((p) => (p + step + total) % total);
+
+  const onTouchEnd = (e) => {
+    if (startX.current === null) return;
+    const dx = e.changedTouches[0].clientX - startX.current;
+    if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+    startX.current = null;
+  };
 
   return (
-    <div className="theme-bg theme-text">
-      <section className="theme-section px-6 py-24 lg:py-32">
-        <div className="max-w-7xl mx-auto">
-          <p className="text-blue-600 font-semibold mb-4">
-            WELCOME TO CRYSTAL TECH
-          </p>
+    <main className="theme-bg theme-text overflow-hidden">
+      <section
+        className={`hero ${paused || hover ? "is-paused" : ""}`}
+        aria-roledescription="carousel"
+        aria-label="Crystal Tech highlights"
+        onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
+        onTouchEnd={onTouchEnd}
+      >
+        {slides.map((s, i) => (
+          <img key={i} src={s.image} alt="" className={`hero-bg ${i === current ? "on" : ""}`} />
+        ))}
 
-          <h1 className="text-4xl md:text-6xl font-bold max-w-3xl leading-tight">
-            Precision Industrial Products for Modern Industries
-          </h1>
+        <div className="hero-inner">
+          <div className="hero-copy" key={current}>
+            <h1>{slides[current].title}</h1>
+            <p>{slides[current].description}</p>
+            <div className="hero-actions">
+              <Link to="/products" className="btn btn-main">Explore Products <ArrowRight size={18} /></Link>
+              <Link to="/contact" className="btn btn-ghost">Contact Us</Link>
+            </div>
+          </div>
 
-          <p className="theme-muted max-w-2xl mt-6 text-lg leading-8">
-            Discover quality aluminium profiles, linear motion systems
-            and industrial engineering components.
-          </p>
+          <div
+            className="deck"
+            onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
+            onPointerLeave={() => setHover(false)}
+          >
+            {slides.map((s, i) => {
+              const pos = (i - current + total) % total;
+              return (
+                <button
+                  key={i}
+                  type="button"
+                  className={`card pos-${pos}`}
+                  onClick={() => setCurrent(i)}
+                  tabIndex={pos < 3 ? 0 : -1}
+                  aria-hidden={pos > 2}
+                  aria-label={`Show ${s.name}`}
+                >
+                  <img src={s.image} alt={s.title} />
+                  <span>{s.name}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-          <div className="flex flex-wrap gap-4 mt-8">
-            <Link
-              to="/products"
-              className="bg-blue-600 text-white px-7 py-3 rounded-lg
-              inline-flex items-center gap-2 hover:bg-blue-700"
-            >
-              Explore Products <ArrowRight size={18} />
-            </Link>
-
-            <Link
-              to="/contact"
-              className="border theme-border px-7 py-3 rounded-lg"
-            >
-              Contact Us
-            </Link>
+        <div className="hero-controls">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous slide"><ChevronLeft size={20} /></button>
+          <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Play slider" : "Pause slider"}>
+            {paused ? <Play size={17} /> : <Pause size={17} />}
+          </button>
+          <button type="button" onClick={() => go(1)} aria-label="Next slide"><ChevronRight size={20} /></button>
+          <div className="rail">
+            {slides.map((s, i) => (
+              <button type="button" key={i} onClick={() => setCurrent(i)} aria-label={`Go to ${s.name}`} className={i < current ? "done" : ""}>
+                {i === current && <i key={current} onAnimationEnd={() => go(1)} />}
+              </button>
+            ))}
           </div>
         </div>
       </section>
 
-      <section className="max-w-7xl mx-auto px-6 py-20">
-        <h2 className="text-3xl font-bold text-center mb-12">
-          Why Choose Crystal Tech?
-        </h2>
-
-        <div className="grid md:grid-cols-3 gap-7">
-          {features.map((item) => {
-            const Icon = item.icon;
-
-            return (
-              <div key={item.title} className="theme-card rounded-xl p-8">
-                <Icon size={35} className="text-blue-600 mb-5" />
-                <h3 className="text-xl font-semibold mb-3">
-                  {item.title}
-                </h3>
-                <p className="theme-muted">{item.description}</p>
+      <section className="max-w-7xl mx-auto px-6 py-20 lg:py-24">
+        <div className="text-center max-w-2xl mx-auto mb-14">
+          <h2 className="text-3xl md:text-5xl font-bold">Engineering Quality You Can Trust</h2>
+          <p className="theme-muted mt-5 leading-8">We deliver quality industrial products and reliable engineering solutions to support modern industries.</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+          {features.map(({ icon: Icon, title, description }) => (
+            <div key={title} className="theme-card group rounded-2xl p-8 border theme-border transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+              <div className="w-16 h-16 flex items-center justify-center rounded-xl bg-blue-600/10 text-blue-600 mb-7 group-hover:bg-blue-600 group-hover:text-white transition-all">
+                <Icon size={32} />
               </div>
-            );
-          })}
+              <h3 className="text-xl font-bold mb-4">{title}</h3>
+              <p className="theme-muted leading-7">{description}</p>
+              <Link to="/products" className="inline-flex items-center gap-2 text-blue-600 font-semibold mt-7">Learn More <ArrowRight size={17} /></Link>
+            </div>
+          ))}
         </div>
       </section>
-    </div>
+
+      <section className="px-6 pb-20">
+        <div className="max-w-7xl mx-auto rounded-3xl bg-gradient-to-r from-blue-950 via-blue-800 to-blue-600 px-7 py-14 md:px-14 text-white flex flex-col md:flex-row items-center justify-between gap-8">
+          <div className="max-w-2xl">
+            <h2 className="text-3xl md:text-4xl font-bold">Looking for the Right Industrial Solution?</h2>
+            <p className="text-blue-100 mt-4 leading-7">Connect with our team and discover the right products for your industrial requirements.</p>
+          </div>
+          <Link to="/contact" className="shrink-0 inline-flex items-center gap-3 bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 rounded-lg font-bold">Get In Touch <ArrowRight size={19} /></Link>
+        </div>
+      </section>
+    </main>
   );
 };
 

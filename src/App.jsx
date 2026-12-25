@@ -17,10 +17,13 @@ import Layout from "./components/Common/Layout";
 // ======================================================
 
 import Home from "./components/home/Home";
+import Ballpit from "./components/home/Ballpit";
+import Profile from "./components/home/Profile";
 import About_Us from "./components/home/About_us";
+import ModelViewer from "./components/home/ModelViewer";
 import Products from "./components/home/Products_us";
 import Events from "./components/home/Events_us";
-import Blogs from "./components/home/Blogs";
+import Testimonials from "./components/home/Testimonials";
 import Contact from "./components/home/Contact_us";
 
 // ======================================================
@@ -28,11 +31,12 @@ import Contact from "./components/home/Contact_us";
 // ======================================================
 
 import About from "./components/About";
+import Blogs from "./components/home/Blogs";
 import ProductsPage from "./components/Products";
 import EventsPage from "./components/Events";
 import FAQ from "./components/FAQ";
 import Industries from "./components/Industries";
-import Testimonials from "./components/Testimonials";
+
 
 // ======================================================
 // HOME PAGE
@@ -43,18 +47,19 @@ function HomePage() {
     <>
       {/* HERO SECTION */}
       <Home />
-
+      <Ballpit/>
+<Profile/>
       {/* ABOUT SECTION */}
       <About_Us />
 
+<ModelViewer/>
       {/* PRODUCTS SECTION */}
       <Products />
 
       {/* EVENTS SECTION */}
       <Events />
 
-      {/* BLOGS SECTION */}
-      <Blogs />
+   
 
       {/* CONTACT SECTION */}
       <Contact />
