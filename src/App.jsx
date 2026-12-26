@@ -1,152 +1,93 @@
-
-import React from "react";
+import React, { useEffect } from "react";
 import {
   BrowserRouter,
   Routes,
   Route,
+  Link,
+  useLocation,
 } from "react-router-dom";
 
-// ======================================================
-// COMMON LAYOUT
-// ======================================================
-
+// Common layout (Navbar + Footer)
 import Layout from "./components/Common/Layout";
 
-// ======================================================
-// HOME COMPONENTS
-// ======================================================
-
+// Home page sections
 import Home from "./components/home/Home";
 import Ballpit from "./components/home/Ballpit";
 import Profile from "./components/home/Profile";
-import About_Us from "./components/home/About_us";
+import AboutSection from "./components/home/About_us";
 import ModelViewer from "./components/home/ModelViewer";
-import Products from "./components/home/Products_us";
-import Events from "./components/home/Events_us";
-import Testimonials from "./components/home/Testimonials";
+import ProductsSection from "./components/home/Products_us";
+import EventsSection from "./components/home/Events_us";
 import Contact from "./components/home/Contact_us";
-
-// ======================================================
-// MAIN PAGES
-// ======================================================
-
-import About from "./components/About";
+import Testimonials from "./components/home/Testimonials";
 import Blogs from "./components/home/Blogs";
+
+// Main pages
+import About from "./components/About";
 import ProductsPage from "./components/Products";
 import EventsPage from "./components/Events";
 import FAQ from "./components/FAQ";
 import Industries from "./components/Industries";
 
+// Start each new page at the top
+function ScrollToTop() {
+  const { pathname, search } = useLocation();
 
-// ======================================================
-// HOME PAGE
-// ======================================================
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }, [pathname, search]);
+
+  return null;
+}
 
 function HomePage() {
   return (
     <>
-      {/* HERO SECTION */}
       <Home />
-      <Ballpit/>
-<Profile/>
-      {/* ABOUT SECTION */}
-      <About_Us />
-
-<ModelViewer/>
-      {/* PRODUCTS SECTION */}
-      <Products />
-
-      {/* EVENTS SECTION */}
-      <Events />
-
-   
-
-      {/* CONTACT SECTION */}
+      <Ballpit />
+      <Profile />
+      <AboutSection />
+      <ModelViewer />
+      <ProductsSection />
+      <EventsSection />
       <Contact />
     </>
   );
 }
 
-// ======================================================
-// APP ROUTING
-// ======================================================
+function NotFound() {
+  return (
+    <div className="min-h-[60vh] flex flex-col items-center justify-center text-center px-6">
+      <h1 className="text-6xl font-bold text-[#0f2157] dark:text-white">404</h1>
+      <p className="mt-4 text-lg theme-muted">Page not found</p>
+      <Link
+        to="/"
+        className="mt-6 bg-[#f7941d] text-[#0f2157] px-6 py-3 rounded-lg font-bold"
+      >
+        Back to Home
+      </Link>
+    </div>
+  );
+}
 
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
+
       <Routes>
-
-        {/* ==========================================
-            WEBSITE LAYOUT
-            Navbar + Footer
-        ========================================== */}
-
         <Route element={<Layout />}>
-
-          {/* HOME */}
-          <Route
-            path="/"
-            element={<HomePage />}
-          />
-
-          {/* MAIN PAGES */}
-
-          <Route
-            path="/about"
-            element={<About />}
-          />
-
-          <Route
-            path="/products"
-            element={<ProductsPage />}
-          />
-
-          <Route
-            path="/events"
-            element={<EventsPage />}
-          />
-
-          <Route
-            path="/blogs"
-            element={<Blogs />}
-          />
-
-          <Route
-            path="/contact"
-            element={<Contact />}
-          />
-
-          <Route
-            path="/industries"
-            element={<Industries />}
-          />
-
-          <Route
-            path="/testimonials"
-            element={<Testimonials />}
-          />
-
-          <Route
-            path="/faq"
-            element={<FAQ />}
-          />
-
-          {/* 404 PAGE */}
-
-          <Route
-            path="*"
-            element={
-              <div className="min-h-[60vh] flex flex-col items-center justify-center">
-                <h1 className="text-6xl font-bold">404</h1>
-                <p className="mt-4 text-lg">
-                  Page Not Found
-                </p>
-              </div>
-            }
-          />
-
+          <Route path="/" element={<HomePage />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/products" element={<ProductsPage />} />
+          <Route path="/events" element={<EventsPage />} />
+          <Route path="/blogs" element={<Blogs />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/industries" element={<Industries />} />
+          <Route path="/testimonials" element={<Testimonials />} />
+          <Route path="/faq" element={<FAQ />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
-
       </Routes>
     </BrowserRouter>
   );
