@@ -2,6 +2,7 @@ import React, { useState, useRef } from "react";
 import { ArrowRight, Settings, ShieldCheck, Truck, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./Home.css";
+import "./HomeColors.css"; // keep after Home.css
 import slide1 from "../../assets/slide1.jpg";
 import slide2 from "../../assets/slide2.jpg";
 import slide3 from "../../assets/slide3.jpg";
@@ -42,7 +43,7 @@ const Home = () => {
       <section
         className={`hero ${paused || hover ? "is-paused" : ""}`}
         aria-roledescription="carousel"
-        aria-label="Crystal Tech highlights"
+        aria-label="Crystal Technology highlights"
         onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
         onTouchEnd={onTouchEnd}
       >
@@ -103,30 +104,31 @@ const Home = () => {
 
       <section className="max-w-7xl mx-auto px-6 py-20 lg:py-24">
         <div className="text-center max-w-2xl mx-auto mb-14">
-          <h2 className="text-3xl md:text-5xl font-bold">Engineering Quality You Can Trust</h2>
+          <h2 className="text-3xl md:text-5xl font-bold text-[#0f2157] dark:text-white">Engineering Quality You Can Trust</h2>
+          <span className="block w-16 h-1 bg-[#f7941d] mx-auto mt-5" />
           <p className="theme-muted mt-5 leading-8">We deliver quality industrial products and reliable engineering solutions to support modern industries.</p>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
           {features.map(({ icon: Icon, title, description }) => (
-            <div key={title} className="theme-card group rounded-2xl p-8 border theme-border transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
-              <div className="w-16 h-16 flex items-center justify-center rounded-xl bg-blue-600/10 text-blue-600 mb-7 group-hover:bg-blue-600 group-hover:text-white transition-all">
+            <div key={title} className="group rounded-2xl p-8 bg-white dark:bg-[#0f2157] border border-[#f7941d] transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
+              <div className="w-16 h-16 flex items-center justify-center rounded-xl bg-[#f7941d]/15 text-[#f7941d] mb-7 group-hover:bg-[#f7941d] group-hover:text-[#0f2157] transition-all">
                 <Icon size={32} />
               </div>
-              <h3 className="text-xl font-bold mb-4">{title}</h3>
+              <h3 className="text-xl font-bold mb-4 text-[#0f2157] dark:text-white">{title}</h3>
               <p className="theme-muted leading-7">{description}</p>
-              <Link to="/products" className="inline-flex items-center gap-2 text-blue-600 font-semibold mt-7">Learn More <ArrowRight size={17} /></Link>
+              <Link to="/products" className="inline-flex items-center gap-2 text-[#0f2157] dark:text-[#f7941d] font-semibold mt-7">Learn More <ArrowRight size={17} /></Link>
             </div>
           ))}
         </div>
       </section>
 
       <section className="px-6 pb-20">
-        <div className="max-w-7xl mx-auto rounded-3xl bg-gradient-to-r from-blue-950 via-blue-800 to-blue-600 px-7 py-14 md:px-14 text-white flex flex-col md:flex-row items-center justify-between gap-8">
+        <div className="max-w-7xl mx-auto rounded-3xl bg-[#0f2157] border-2 border-[#f7941d] px-7 py-14 md:px-14 text-white flex flex-col md:flex-row items-center justify-between gap-8">
           <div className="max-w-2xl">
             <h2 className="text-3xl md:text-4xl font-bold">Looking for the Right Industrial Solution?</h2>
             <p className="text-blue-100 mt-4 leading-7">Connect with our team and discover the right products for your industrial requirements.</p>
           </div>
-          <Link to="/contact" className="shrink-0 inline-flex items-center gap-3 bg-white text-blue-700 hover:bg-blue-50 px-8 py-4 rounded-lg font-bold">Get In Touch <ArrowRight size={19} /></Link>
+          <Link to="/contact" className="shrink-0 inline-flex items-center gap-3 bg-[#f7941d] text-[#0f2157] hover:bg-white px-8 py-4 rounded-lg font-bold">Get In Touch <ArrowRight size={19} /></Link>
         </div>
       </section>
     </main>

@@ -1,7 +1,14 @@
-
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand colours: use as bg-brand-navy, text-brand-orange, border-brand-orange */
+@theme {
+  --color-brand-white: #ffffff;
+  --color-brand-navy: #0f2157;
+  --color-brand-blue: #1f3f94;
+  --color-brand-orange: #f7941d;
+}
 
 :root {
   color-scheme: light;
@@ -9,67 +16,75 @@
   --bg-primary: #ffffff;
   --bg-secondary: #f8fafc;
   --bg-card: #ffffff;
-  --text-primary: #111827;
-  --text-secondary: #64748b;
+  --text-primary: #0f2157;
+  --text-secondary: #56627f;
   --border-color: #e5e7eb;
 }
 
 .dark {
   color-scheme: dark;
 
-  --bg-primary: #030712;
-  --bg-secondary: #111827;
-  --bg-card: #1f2937;
-  --text-primary: #f9fafb;
-  --text-secondary: #9ca3af;
-  --border-color: #374151;
+  --bg-primary: #0f2157;
+  --bg-secondary: #142a6b;
+  --bg-card: #19327a;
+  --text-primary: #ffffff;
+  --text-secondary: #c7d2f0;
+  --border-color: #2c448c;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  /* In a layer so Tailwind transition classes can override it */
+  * {
+    transition-property: background-color, border-color, color;
+    transition-duration: 200ms;
+  }
 }
 
-body {
-  margin: 0;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
-  transition: background-color 0.3s ease, color 0.3s ease;
-}
+@layer components {
+  /* Global backgrounds */
+  .theme-bg {
+    background-color: var(--bg-primary);
+  }
 
-#root {
-  min-height: 100vh;
-}
+  .theme-section {
+    background-color: var(--bg-secondary);
+  }
 
-/* Global backgrounds */
-.theme-bg {
-  background-color: var(--bg-primary);
-}
+  .theme-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+  }
 
-.theme-section {
-  background-color: var(--bg-secondary);
-}
+  /* Global text */
+  .theme-text {
+    color: var(--text-primary);
+  }
 
-.theme-card {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-color);
-}
+  .theme-muted {
+    color: var(--text-secondary);
+  }
 
-/* Global text */
-.theme-text {
-  color: var(--text-primary);
-}
+  /* Global borders */
+  .theme-border {
+    border-color: var(--border-color);
+  }
 
-.theme-muted {
-  color: var(--text-secondary);
-}
-
-/* Global borders */
-.theme-border {
-  border-color: var(--border-color);
-}
-
-/* Smooth transitions */
-* {
-  transition-property: background-color, border-color, color;
-  transition-duration: 200ms;
+  .theme-border-accent {
+    border-color: var(--color-brand-orange);
+  }
 }

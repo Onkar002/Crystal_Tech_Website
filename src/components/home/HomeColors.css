@@ -1,0 +1,16 @@
+/* Colour overrides for the slider: white, navy #0f2157, orange #f7941d */
+.hero { background-color: #0f2157; }
+
+.hero .btn-main { background: #f7941d; border-color: #f7941d; color: #0f2157; }
+.hero .btn-main:hover { background: #ffffff; border-color: #ffffff; }
+
+.hero .btn-ghost { border: 1px solid #ffffff; color: #ffffff; }
+.hero .btn-ghost:hover { background: #ffffff; color: #0f2157; }
+
+.hero .deck .card { border-color: #f7941d; }
+
+.hero .hero-controls > button { border-color: #f7941d; color: #ffffff; }
+.hero .hero-controls > button:hover { background: #f7941d; color: #0f2157; }
+
+.hero .rail button.done,
+.hero .rail button i { background: #f7941d; }

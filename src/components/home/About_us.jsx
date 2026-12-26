@@ -20,19 +20,20 @@ const About_us = () => {
   return (
     <main className="theme-bg theme-text overflow-hidden">
       {/* HERO */}
-      <section className="bg-blue-950 text-white">
+      <section className="bg-[#0f2157] text-white border-b-4 border-[#f7941d]">
         <div className="max-w-7xl mx-auto px-6 py-16 lg:py-24 grid md:grid-cols-5 gap-12 items-center">
           <div className="md:col-span-3">
             <h1 className="text-5xl lg:text-7xl font-extrabold tracking-tight leading-none">
-              About Crystal Tech
+              About Crystal Technology
             </h1>
+            <span className="block w-20 h-1.5 bg-[#f7941d] mt-6" />
             <p className="mt-6 text-lg leading-8 text-blue-100 max-w-xl">
               Learn about our approach to industrial products and engineering solutions.
             </p>
           </div>
           <svg viewBox="0 0 200 200" aria-hidden="true" className="md:col-span-2 w-56 sm:w-72 lg:w-80 mx-auto drop-shadow-2xl motion-safe:animate-[spin_40s_linear_infinite]">
-            <path d={PROFILE} className="fill-blue-600/30 stroke-blue-200" strokeWidth="2" strokeLinejoin="round" />
-            <circle cx="100" cy="100" r="12" className="fill-blue-950 stroke-blue-200" strokeWidth="2" />
+            <path d={PROFILE} className="fill-[#f7941d]/20 stroke-[#f7941d]" strokeWidth="3" strokeLinejoin="round" />
+            <circle cx="100" cy="100" r="12" className="fill-[#0f2157] stroke-white" strokeWidth="3" />
           </svg>
         </div>
       </section>
@@ -40,29 +41,30 @@ const About_us = () => {
       {/* WHO WE ARE */}
       <section className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
         <div className="relative pb-4 pr-4">
-          <div className="absolute inset-0 top-6 left-6 border-2 border-blue-600 rounded-3xl" />
-          <img src={workImage} alt="Crystal Tech industrial products" className="relative w-full aspect-[4/3] object-cover rounded-3xl rounded-tl-none shadow-xl" />
+          <div className="absolute inset-0 top-6 left-6 border-4 border-[#f7941d] rounded-3xl" />
+          <img src={workImage} alt="Crystal Technology industrial products" className="relative w-full aspect-[4/3] object-cover rounded-3xl rounded-tl-none shadow-xl" />
         </div>
         <div>
-          <h2 className="text-3xl md:text-5xl font-bold">Who We Are</h2>
+          <h2 className="text-3xl md:text-5xl font-bold text-[#0f2157] dark:text-white">Who We Are</h2>
+          <span className="block w-16 h-1 bg-[#f7941d] mt-4" />
           <p className="theme-muted mt-6 text-lg leading-9">
-            Crystal Tech focuses on industrial components, aluminium profiles and precision motion products. We aim to support businesses with suitable products and dependable service.
+            Crystal Technology focuses on industrial components, aluminium profiles and precision motion products. We aim to support businesses with suitable products and dependable service.
           </p>
         </div>
       </section>
 
       {/* MISSION / VISION / VALUES */}
       <section className="max-w-7xl mx-auto px-6 pb-20">
-        <div className="theme-card border theme-border rounded-3xl overflow-hidden grid md:grid-cols-5">
-          <div className="md:col-span-2 flex flex-col">
+        <div className="bg-white dark:bg-[#0f2157] border-2 border-[#f7941d] rounded-3xl overflow-hidden grid md:grid-cols-5">
+          <div className="md:col-span-2 flex flex-col bg-[#0f2157] text-white">
             {values.map((item, i) => (
               <button
                 key={item.title}
                 type="button"
                 onClick={() => setActive(i)}
                 aria-pressed={active === i}
-                className={`flex items-center gap-4 text-left px-7 py-7 text-xl font-bold border-b theme-border transition-all focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-blue-400 ${
-                  active === i ? "bg-blue-600 text-white pl-10" : "hover:pl-10"
+                className={`flex items-center gap-4 text-left px-7 py-7 text-xl font-bold border-b border-white/15 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white ${
+                  active === i ? "bg-[#f7941d] text-[#0f2157] pl-10" : "hover:pl-10 hover:text-[#f7941d]"
                 }`}
               >
                 <item.icon size={26} />
@@ -71,15 +73,15 @@ const About_us = () => {
             ))}
           </div>
           <div aria-live="polite" className="md:col-span-3 relative min-h-[280px] flex flex-col justify-center p-8 md:p-14">
-            <Icon size={220} className="absolute -right-8 -bottom-8 text-blue-600/10" aria-hidden="true" />
-            <h3 className="relative text-blue-600 font-semibold text-lg">{title}</h3>
-            <p className="relative mt-4 text-2xl md:text-4xl font-semibold leading-snug">{description}</p>
+            <Icon size={220} className="absolute -right-8 -bottom-8 text-[#f7941d]/15" aria-hidden="true" />
+            <h3 className="relative text-[#1f3f94] dark:text-[#f7941d] font-semibold text-lg">{title}</h3>
+            <p className="relative mt-4 text-2xl md:text-4xl font-semibold leading-snug text-[#0f2157] dark:text-white">{description}</p>
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <div className="mt-16 rounded-3xl bg-[#0f2157] border-b-8 border-[#f7941d] px-7 py-10 text-white flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <h2 className="text-2xl md:text-3xl font-bold">Tell us what you are building.</h2>
-          <Link to="/contact" className="inline-flex items-center gap-3 bg-blue-600 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold transition">
+          <Link to="/contact" className="inline-flex items-center gap-3 bg-[#f7941d] text-[#0f2157] hover:bg-white px-8 py-4 rounded-lg font-bold transition-colors">
             Contact Us <ArrowRight size={18} />
           </Link>
         </div>
