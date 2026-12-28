@@ -1,20 +1,20 @@
-import React, { useState, useRef } from "react";
-import { ArrowRight, Settings, ShieldCheck, Truck, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
+import { ArrowRight, Settings, ShieldCheck, Truck, ChevronLeft, ChevronRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import "./Home.css";
 import "./HomeColors.css"; // keep after Home.css
-import slide1 from "../../assets/slide1.jpg";
-import slide2 from "../../assets/slide2.jpg";
-import slide3 from "../../assets/slide3.jpg";
-import slide4 from "../../assets/slide4.jpg";
+import slideimg1 from "../../assets/slideimg1.png";
+import slideimg2 from "../../assets/slideimg2.png";
+import slideimg3 from "../../assets/slideimg3.jpg";
+import slideimg4 from "../../assets/slideimg4.png";
 import slide5 from "../../assets/slide5.jpg";
 
 const slides = [
-  { image: slide1, name: "Precision engineering", title: "Precision Engineering for Modern Industries", description: "Discover high-quality aluminium profiles, automation systems and precision-engineered industrial components." },
-  { image: slide2, name: "Manufacturing", title: "Advanced Industrial Manufacturing Solutions", description: "Reliable industrial components designed to improve productivity, precision and performance." },
-  { image: slide3, name: "Aluminium profiles", title: "Build Better with Aluminium Profiles", description: "Explore durable aluminium extrusion profiles for machine frames, workstations and industrial applications." },
-  { image: slide4, name: "Automation parts", title: "Precision Components. Powerful Performance.", description: "Innovative engineering components for modern automation and industrial applications." },
-  { image: slide5, name: "Linear motion", title: "Your Partner in Industrial Innovation", description: "From linear motion systems to industrial accessories, find dependable solutions for every requirement." },
+  { image: slideimg1, title: "Precision Engineering for Modern Industries", description: "Discover high-quality aluminium profiles, automation systems and precision-engineered industrial components." },
+  { image: slideimg2, title: "Advanced Industrial Manufacturing Solutions", description: "Reliable industrial components designed to improve productivity, precision and performance." },
+  { image: slideimg3, title: "Build Better with Aluminium Profiles", description: "Explore durable aluminium extrusion profiles for machine frames, workstations and industrial applications." },
+  { image: slideimg4, title: "Precision Components. Powerful Performance.", description: "Innovative engineering components for modern automation and industrial applications." },
+  { image: slide5, title: "Your Partner in Industrial Innovation", description: "From linear motion systems to industrial accessories, find dependable solutions for every requirement." },
 ];
 
 const features = [
@@ -23,13 +23,19 @@ const features = [
   { icon: Truck, title: "Fast Support", description: "Dedicated customer assistance to help you find the right products for your applications." },
 ];
 
+const DELAY = 5000;
+
 const Home = () => {
   const [current, setCurrent] = useState(0);
-  const [paused, setPaused] = useState(false);
-  const [hover, setHover] = useState(false);
   const startX = useRef(null);
   const total = slides.length;
   const go = (step) => setCurrent((p) => (p + step + total) % total);
+
+  // Auto scroll. The timer restarts whenever the slide changes.
+  useEffect(() => {
+    const timer = setTimeout(() => setCurrent((p) => (p + 1) % total), DELAY);
+    return () => clearTimeout(timer);
+  }, [current, total]);
 
   const onTouchEnd = (e) => {
     if (startX.current === null) return;
@@ -41,64 +47,42 @@ const Home = () => {
   return (
     <main className="theme-bg theme-text overflow-hidden">
       <section
-        className={`hero ${paused || hover ? "is-paused" : ""}`}
+        className="sl"
         aria-roledescription="carousel"
         aria-label="Crystal Technology highlights"
         onTouchStart={(e) => (startX.current = e.touches[0].clientX)}
         onTouchEnd={onTouchEnd}
       >
-        {slides.map((s, i) => (
-          <img key={i} src={s.image} alt="" className={`hero-bg ${i === current ? "on" : ""}`} />
-        ))}
-
-        <div className="hero-inner">
-          <div className="hero-copy" key={current}>
-            <h1>{slides[current].title}</h1>
-            <p>{slides[current].description}</p>
-            <div className="hero-actions">
-              <Link to="/products" className="btn btn-main">Explore Products <ArrowRight size={18} /></Link>
-              <Link to="/contact" className="btn btn-ghost">Contact Us</Link>
+        {slides.map((s, i) => {
+          // Position: -1 is left, 0 is on screen, 1 is right
+          const pos = ((i - current + total + 2) % total) - 2;
+          return (
+          <div
+            key={s.title}
+            className={`sl-slide ${pos === 0 ? "on" : ""} ${Math.abs(pos) > 1 ? "far" : ""}`}
+            style={{ transform: `translateX(${pos * 100}%)` }}
+            aria-hidden={pos !== 0}
+          >
+            <img src={s.image} alt="" />
+            <div className="sl-content">
+              <h1>{s.title}</h1>
+              <p>{s.description}</p>
+              <div className="sl-actions">
+                <Link to="/products" className="sl-btn sl-btn-main">Explore Products <ArrowRight size={18} /></Link>
+                <Link to="/contact" className="sl-btn sl-btn-line">Contact Us</Link>
+              </div>
             </div>
           </div>
+          );
+        })}
 
-          <div
-            className="deck"
-            onPointerEnter={(e) => e.pointerType === "mouse" && setHover(true)}
-            onPointerLeave={() => setHover(false)}
-          >
-            {slides.map((s, i) => {
-              const pos = (i - current + total) % total;
-              return (
-                <button
-                  key={i}
-                  type="button"
-                  className={`card pos-${pos}`}
-                  onClick={() => setCurrent(i)}
-                  tabIndex={pos < 3 ? 0 : -1}
-                  aria-hidden={pos > 2}
-                  aria-label={`Show ${s.name}`}
-                >
-                  <img src={s.image} alt={s.title} />
-                  <span>{s.name}</span>
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <button type="button" className="sl-arrow sl-prev" onClick={() => go(-1)} aria-label="Previous slide"><ChevronLeft size={22} /></button>
+        <button type="button" className="sl-arrow sl-next" onClick={() => go(1)} aria-label="Next slide"><ChevronRight size={22} /></button>
 
-        <div className="hero-controls">
-          <button type="button" onClick={() => go(-1)} aria-label="Previous slide"><ChevronLeft size={20} /></button>
-          <button type="button" onClick={() => setPaused(!paused)} aria-label={paused ? "Play slider" : "Pause slider"}>
-            {paused ? <Play size={17} /> : <Pause size={17} />}
-          </button>
-          <button type="button" onClick={() => go(1)} aria-label="Next slide"><ChevronRight size={20} /></button>
-          <div className="rail">
-            {slides.map((s, i) => (
-              <button type="button" key={i} onClick={() => setCurrent(i)} aria-label={`Go to ${s.name}`} className={i < current ? "done" : ""}>
-                {i === current && <i key={current} onAnimationEnd={() => go(1)} />}
-              </button>
-            ))}
-          </div>
+        <div className="sl-dots">
+          {slides.map((s, i) => (
+            <button type="button" key={s.title} className={i === current ? "on" : ""} onClick={() => setCurrent(i)} aria-label={`Go to slide ${i + 1}`} />
+          ))}
         </div>
       </section>
 

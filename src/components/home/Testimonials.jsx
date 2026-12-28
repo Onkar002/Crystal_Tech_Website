@@ -6,7 +6,7 @@ function Testimonials() {
     <section className="min-h-screen px-6 py-16">
       <div className="max-w-7xl mx-auto">
         <h1 className="text-4xl font-bold">
-          About Crystal Tech
+          TESTIMONIALS Crystal Tech
         </h1>
 
         <p className="mt-4 text-gray-600">

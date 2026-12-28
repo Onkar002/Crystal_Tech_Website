@@ -1,149 +1,134 @@
 import React from "react";
-import { Mail, Phone, MapPin, ArrowUp } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import crystal from "../../assets/crystal_tech_logo.png";
+import FloatingSocials from "./FloatingSocials";
 
-// Replace these with your real details
-const EMAIL = "info@example.com";
-const PHONE = "+91 98765 43210";
-const WHATSAPP = "919876543210"; // country code + number, digits only
-const ADDRESS = "Pune, Maharashtra, India";
-const MESSAGE = "Hello Crystal Technology, I would like a quote.";
+const WHATSAPP = "919876543210";
+const MESSAGE = "Hello Crystal Technology, I would like to know more about your products.";
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MESSAGE)}`;
 
-const quickLinks = [
-  { name: "Home", href: "/" },
-  { name: "About Us", href: "/about" },
-  { name: "Events", href: "/events" },
-  { name: "Blogs", href: "/blogs" },
-  { name: "Contact", href: "/contact" },
+const columns = [
+  {
+    title: "Pages",
+    links: [
+      { name: "Home", href: "/" },
+      { name: "About Us", href: "/about" },
+      { name: "Events", href: "/events" },
+      { name: "Blogs", href: "/blogs" },
+      { name: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    title: "Socials",
+    // Replace "#" with your real profile URLs
+    links: [
+      { name: "Facebook", href: "#" },
+      { name: "Instagram", href: "#" },
+      { name: "Twitter", href: "#" },
+      { name: "LinkedIn", href: "#" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { name: "Privacy Policy", href: "/privacy-policy" },
+      { name: "Terms of Service", href: "/terms" },
+      { name: "Cookie Policy", href: "/cookie-policy" },
+    ],
+  },
+  
 ];
 
-const products = [
-  "Aluminium Profiles",
-  "Linear Bearings",
-  "Ball Screws",
-  "Linear Guideway",
-  "Aluminium Accessories",
-];
-
-const contacts = [
-  { icon: Mail, text: EMAIL, href: `mailto:${EMAIL}` },
-  { icon: Phone, text: PHONE, href: `tel:${PHONE.replace(/\s/g, "")}` },
-  { icon: MapPin, text: ADDRESS },
-];
-
-// Logo colours: blue #1f3f94, orange #f7941d
-const linkClass = "text-blue-100 hover:text-[#f7941d] transition-colors";
-
-const Column = ({ title, children }) => (
-  <div>
-    <h3 className="text-base font-semibold text-white">{title}</h3>
-    <span className="block w-10 h-0.5 bg-[#f7941d] mt-2 mb-5" />
-    {children}
-  </div>
+const FooterColumn = ({ title, links }) => (
+  <nav aria-label={title}>
+    <h3 className="text-base font-bold text-[#0f2157] dark:text-white">{title}</h3>
+    <span className="mt-3 mb-6 block h-[3px] w-8 rounded-full bg-[#f7941d]" />
+    <ul className="space-y-3.5">
+      {links.map((link) => (
+        <li key={link.name}>
+          <a
+            href={link.href}
+            className="group inline-flex items-center text-[15px] text-[#0f2157]/70 dark:text-white/70 hover:text-[#f7941d] dark:hover:text-[#f7941d] transition-colors duration-300"
+          >
+            <span className="h-[2px] w-0 bg-[#f7941d] transition-all duration-300 group-hover:w-4 group-hover:mr-2" />
+            {link.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 );
 
 const Footer = () => (
   <>
-    <footer className="bg-[#0f2157] text-white">
-      {/* Call to action */}
-      <div className="bg-[#f7941d] text-[#0f2157]">
-        <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-8 flex flex-col md:flex-row md:items-center md:justify-between gap-5">
+    <footer className="relative overflow-hidden bg-white dark:bg-[#0f2157] border-b-4 border-[#f7941d]">
+      <div className="max-w-[1400px] mx-auto px-5 sm:px-8 pt-16">
+
+        {/* Call to action band */}
+        <div className="relative overflow-hidden rounded-3xl bg-[#0f2157] dark:bg-white px-7 py-10 sm:px-12 flex flex-col md:flex-row md:items-center md:justify-between gap-7">
+          <span className="absolute inset-y-0 left-0 w-2 bg-[#f7941d]" />
           <div>
-            <h2 className="text-2xl font-bold">Need a part for your machine?</h2>
-            <p className="mt-1 text-sm font-medium">
-              Send us your size and quantity, and ask for a quote.
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white dark:text-[#0f2157]">
+              Looking for the right technology?
+            </h2>
+            <p className="mt-2 text-white/70 dark:text-[#0f2157]/70">
+              Talk to our team about our products.
             </p>
           </div>
           <a
-            href="/contact"
-            className="self-start md:self-auto bg-[#1f3f94] text-white px-6 py-3 rounded-full text-sm font-semibold hover:bg-[#0f2157] transition-colors"
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-[#f7941d] px-7 py-4 font-bold text-[#0f2157] shadow-lg shadow-[#f7941d]/30 transition-transform duration-300 hover:-translate-y-1"
           >
-            Request a Quote
+            <FaWhatsapp className="text-xl" />
+            Chat on WhatsApp
           </a>
         </div>
-      </div>
 
-      <div className="max-w-[1440px] mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr] gap-10 py-14">
-          <div>
-            {/* White card keeps the blue lettering readable */}
-            <a href="/" className="inline-block  rounded-lg p-3">
-              <img src={crystal} alt="Crystal Technology logo" className="h-16 w-auto object-contain" />
+        {/* Brand and link columns */}
+        <div className="grid grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-x-8 gap-y-12 py-16">
+          <div className="col-span-2 lg:col-span-1">
+            <a href="/" className="inline-block rounded-xl dark:bg-white dark:px-4 dark:py-3">
+              <img src={crystal} alt="Crystal Technology" className="h-12 w-auto object-contain" />
             </a>
-            <p className="text-blue-100 text-sm leading-7 mt-4 max-w-xs">
-              Your trusted partner for industrial products, precision
-              components and engineering solutions.
+            <p className="mt-6 max-w-xs leading-relaxed text-[#0f2157]/70 dark:text-white/70">
+              Get in touch with Crystal Technology to learn more about what we offer.
             </p>
           </div>
 
-          <Column title="Quick Links">
-            <ul className="space-y-3 text-sm">
-              {quickLinks.map(({ name, href }) => (
-                <li key={name}>
-                  <a href={href} className={linkClass}>{name}</a>
-                </li>
-              ))}
-            </ul>
-          </Column>
-
-          <Column title="Our Products">
-            <ul className="space-y-3 text-sm">
-              {products.map((name) => (
-                <li key={name}>
-                  <a href={`/products?category=${encodeURIComponent(name)}`} className={linkClass}>
-                    {name}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </Column>
-
-          <Column title="Contact Us">
-            <ul className="space-y-4 text-sm">
-              {contacts.map(({ icon: Icon, text, href }) => (
-                <li key={text} className="flex items-center gap-3">
-                  <span className="flex items-center justify-center w-9 h-9 shrink-0 rounded-full bg-white/10 text-[#f7941d]">
-                    <Icon size={16} />
-                  </span>
-                  {href ? (
-                    <a href={href} className={`${linkClass} break-all`}>{text}</a>
-                  ) : (
-                    <span className="text-blue-100">{text}</span>
-                  )}
-                </li>
-              ))}
-            </ul>
-          </Column>
+          {columns.map((column) => (
+            <FooterColumn key={column.title} {...column} />
+          ))}
         </div>
 
-        {/* Extra bottom padding so the WhatsApp button does not cover content */}
-        <div className="border-t border-white/15 pt-6 pb-24 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-blue-200 text-sm text-center">
-            © {new Date().getFullYear()} Crystal Technology. All rights reserved.
-          </p>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className={`flex items-center gap-2 text-sm ${linkClass}`}
-          >
-            Back to top <ArrowUp size={16} />
-          </button>
+        {/* Copyright */}
+        <div className="border-t border-[#0f2157]/10 dark:border-white/15 py-6 text-center sm:text-left text-sm text-[#0f2157]/60 dark:text-white/60">
+          © {new Date().getFullYear()} Crystal Technology. All rights reserved.
+        </div>
+
+        {/* Large brand watermark */}
+        <div aria-hidden="true" className="flex justify-center overflow-hidden pb-5 select-none pointer-events-none">
+          <span className="whitespace-nowrap text-[clamp(34px,10.5vw,150px)] font-extrabold leading-none tracking-[-0.06em] text-[#0f2157]/[0.06] dark:text-white/[0.07]">
+            Crystal Technology
+          </span>
         </div>
       </div>
     </footer>
 
     {/* Floating WhatsApp button */}
     <a
-      href={`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(MESSAGE)}`}
+      href={WHATSAPP_URL}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"
       title="Chat with us on WhatsApp"
-      className="fixed bottom-5 right-5 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-[#25d366] text-white shadow-lg hover:scale-110 transition-transform focus-visible:outline focus-visible:outline-4 focus-visible:outline-white"
+      className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-[999] flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl transition-transform duration-300 hover:scale-110 active:scale-95"
     >
-      <FaWhatsapp size={32} />
+      <FaWhatsapp className="text-2xl sm:text-3xl" />
     </a>
+
+    <FloatingSocials />
   </>
 );
 

@@ -4,6 +4,7 @@ import { Menu, X, ChevronDown, Sun, Moon } from "lucide-react";
 import crystal from "../../assets/crystal_tech_logo.png";
 import { useTheme } from "../../context/ThemeContext";
 
+
 const categories = [
   "Linear Bearings",
   "Ball Screws",
@@ -143,6 +144,7 @@ const Navbar = () => {
       border-b-4 border-[#f7941d]
       shadow-sm transition-colors duration-300"
     >
+      
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10">
         <div className="flex items-center justify-between min-h-[76px] lg:min-h-[85px]">
           {/* Logo */}

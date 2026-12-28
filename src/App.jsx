@@ -21,12 +21,13 @@ import EventsSection from "./components/home/Events_us";
 import Contact from "./components/home/Contact_us";
 import Testimonials from "./components/home/Testimonials";
 import Blogs from "./components/home/Blogs";
+import FAQ from "./components/home/FAQ";
 
 // Main pages
 import About from "./components/About";
 import ProductsPage from "./components/Products";
 import EventsPage from "./components/Events";
-import FAQ from "./components/FAQ";
+
 import Industries from "./components/Industries";
 
 // Start each new page at the top
@@ -51,6 +52,8 @@ function HomePage() {
       <ProductsSection />
       <EventsSection />
       <Contact />
+      <Testimonials />
+      <FAQ />
     </>
   );
 }
