@@ -70,7 +70,7 @@ const categories = [
 
 const navLinks = [
   { name: "About", href: "/about" },
-  { name: "Events", href: "/events" },
+  { name: "Services", href: "/services" },
   { name: "Blogs", href: "/blogs" },
   { name: "Contact", href: "/contact" },
 ];

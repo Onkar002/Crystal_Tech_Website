@@ -17,18 +17,19 @@ import Profile from "./components/home/Profile";
 import AboutSection from "./components/home/About_us";
 import ModelViewer from "./components/home/ModelViewer";
 import ProductsSection from "./components/home/Products_us";
-import EventsSection from "./components/home/Events_us";
-import Contact from "./components/home/Contact_us";
+import Services_home from "./components/home/Services_home";
+
 import Testimonials from "./components/home/Testimonials";
 import Blogs from "./components/home/Blogs";
 import FAQ from "./components/home/FAQ";
 
 // Main pages
+
 import About from "./components/About";
 import ProductsPage from "./components/Products";
-import EventsPage from "./components/Events";
-
+import Services from "./components/Services";
 import Industries from "./components/Industries";
+import Contact from "./components/Contact_us";
 
 // Start each new page at the top
 function ScrollToTop() {
@@ -45,13 +46,13 @@ function HomePage() {
   return (
     <>
       <Home />
-      <Ballpit />
       <Profile />
+      <Ballpit />
       <AboutSection />
       <ModelViewer />
       <ProductsSection />
-      <EventsSection />
-      <Contact />
+<Services_home/>
+      
       <Testimonials />
       <FAQ />
     </>
@@ -83,7 +84,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<About />} />
           <Route path="/products" element={<ProductsPage />} />
-          <Route path="/events" element={<EventsPage />} />
+<Route path ="/services"element={<Services/>}/>
           <Route path="/blogs" element={<Blogs />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/industries" element={<Industries />} />
