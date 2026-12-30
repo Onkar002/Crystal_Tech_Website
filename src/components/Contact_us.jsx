@@ -5,7 +5,7 @@ const phones = ["+91 91681 69106", "+91 93736 13692"];
 const emails = ["crystaltech83@gmail.com", "crystaltech13@gmail.com"];
 const whatsappNumber = "919168169106";
 const address =
-  "Yogita Heights, SR No 8/3, Ground Floor, Near Yogesh Washing Centre, Benkar Mala, Pari Company Road, Dhayari, Pune, Maharashtra 411041";
+  "survey No 27/1, Bhosle Industries, workshop unitNo 1, Ground floor, near Shree Control Chowk, Pune, Maharashtra 411041";
 const mapUrl =
   "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d28780.914173102898!2d73.78640477431644!3d18.44342350000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2957d74ee521f%3A0x15d981e97a25ce4c!2sCrystal%20Technology%20Pune!5e1!3m2!1sen!2sin!4v1798536060199!5m2!1sen!2sin";
 

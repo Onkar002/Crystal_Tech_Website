@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Eye, Target, CheckCircle2, ArrowRight } from "lucide-react";
+import Header1 from "../assets/headerimg/Header1.jpg";
 
 const products = [
   "Aluminium Profiles",
@@ -27,9 +28,15 @@ const statements = [
 function About() {
   return (
     <main className="theme-bg theme-text">
-      {/* Page heading */}
-      <section className="bg-[#0f2157] text-white border-b-4 border-[#f7941d] px-6 py-16 lg:py-20">
-        <div className="max-w-7xl mx-auto">
+      {/* Page heading with background image */}
+      <section
+        className="relative bg-[#0f2157] bg-cover bg-center text-white border-b-4 border-[#f7941d] px-6 py-24 lg:py-32"
+        style={{ backgroundImage: `url(${Header1})` }}
+      >
+        {/* Dark blue overlay so the text stays readable */}
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0f2157]/95 via-[#0f2157]/75 to-[#0f2157]/30" />
+
+        <div className="relative max-w-7xl mx-auto">
           <h1 className="text-4xl md:text-5xl font-bold">About Crystal Technology</h1>
           <p className="mt-4 text-blue-100 max-w-2xl leading-7">
             Manufacturer, wholesaler and trader of industrial products since 2019.
@@ -71,8 +78,17 @@ function About() {
       {/* Vision and Mission */}
       <section className="max-w-7xl mx-auto px-6 pb-16 grid md:grid-cols-2 gap-8">
         {statements.map(({ icon: Icon, title, text }, i) => (
-          <article key={title} className={`rounded-2xl p-8 ${i === 0 ? "bg-[#f7941d] text-[#0f2157]" : "bg-[#0f2157] text-white"}`}>
-            <div className={`w-14 h-14 rounded-xl flex items-center justify-center ${i === 0 ? "bg-[#0f2157] text-white" : "bg-[#f7941d] text-[#0f2157]"}`}>
+          <article
+            key={title}
+            className={`rounded-2xl p-8 ${
+              i === 0 ? "bg-[#f7941d] text-[#0f2157]" : "bg-[#0f2157] text-white"
+            }`}
+          >
+            <div
+              className={`w-14 h-14 rounded-xl flex items-center justify-center ${
+                i === 0 ? "bg-[#0f2157] text-white" : "bg-[#f7941d] text-[#0f2157]"
+              }`}
+            >
               <Icon size={28} />
             </div>
             <h2 className="text-2xl font-bold mt-5">{title}</h2>
@@ -83,7 +99,9 @@ function About() {
 
       {/* Contact */}
       <section className="bg-[#0f2157] border-t-4 border-[#f7941d] px-6 py-14 text-center">
-        <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">Looking for the right product?</h2>
+        <h2 className="text-2xl md:text-3xl font-bold text-white mb-6">
+          Looking for the right product?
+        </h2>
         <Link
           to="/contact"
           className="inline-flex items-center gap-2 bg-[#f7941d] text-[#0f2157] px-8 py-4 rounded-lg font-bold hover:bg-[#ffab47] transition-colors"

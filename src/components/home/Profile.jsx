@@ -2,11 +2,11 @@ import React from "react";
 import { ArrowRight, Mail, Phone, UserRound } from "lucide-react";
 import { Link } from "react-router-dom";
 // 1. Put the photo in src/assets, then uncomment the next line
- import profile4 from "../../assets/profile/profile4.jpeg";
+ import profile1 from "../../assets/profile/profile1.jpeg";
 
 const owner = {
-  photo: profile4, // 2. change null to ownerPhoto
-  name: "Miss Vijaya",
+  photo: profile1, // 2. change null to ownerPhoto
+  name: " Vijaya",
   role: "Founder, Crystal Technology Pune",
   emails: ["crystaltech13@gmail.com", "crystaltech83@gmail.com"],
   phone: "+91 9168169106",

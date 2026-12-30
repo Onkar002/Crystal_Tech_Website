@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Cog, Cylinder, Frame, Table2, Wrench, Zap } from "lucide-react";
+import Header2 from "../assets/headerimg/Header2.jpg";
 
 const services = [
   { icon: Frame, title: "Aluminium Profiles", text: "T-slot and V-slot profiles from 20×20 upwards, including wide sections up to 80×160." },
@@ -22,12 +23,23 @@ const ranges = [
 
 const Services = () => (
   <main className="theme-bg theme-text min-h-screen">
-    <section className="border-b-4 border-[#f7941d] bg-[#0f2157] px-5 py-14 text-center text-white">
-      <h1 className="text-3xl font-bold md:text-5xl">Our Services</h1>
-      <p className="mx-auto mt-4 max-w-2xl text-blue-100">
-        Manufacturer, wholesaler and trader of aluminium profiles, linear motion
-        products and industrial workstations since 2019.
-      </p>
+    {/* Header with background image */}
+    <section className="relative flex min-h-[320px] items-center justify-center overflow-hidden border-b-4 border-[#f7941d] bg-[#0f2157] px-6 py-16 text-center text-white lg:min-h-[420px]">
+      <img
+        src={Header2}
+        alt=""
+        className="absolute inset-0 h-full w-full object-cover object-center"
+      />
+      {/* Dark blue overlay so the text stays readable */}
+      <div className="absolute inset-0 bg-[#0f2157]/70" />
+
+      <div className="relative">
+        <h1 className="text-3xl font-bold md:text-5xl">Our Services</h1>
+        <p className="mx-auto mt-4 max-w-2xl leading-7 text-blue-100">
+          Manufacturer, wholesaler and trader of aluminium profiles, linear motion
+          products and industrial workstations since 2019.
+        </p>
+      </div>
     </section>
 
     <section className="mx-auto grid max-w-6xl gap-6 px-5 py-14 sm:grid-cols-2 lg:grid-cols-3">

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Target, Eye, Award, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import workImage from "../../assets/slide3.jpg";
+import Header1 from "../../assets/headerimg/Header1.jpg";
 
 const values = [
   { icon: Target, title: "Our Mission", description: "To provide reliable industrial products and engineering solutions." },
@@ -42,7 +42,7 @@ const About_us = () => {
       <section className="max-w-7xl mx-auto px-6 py-20 grid lg:grid-cols-2 gap-12 items-center">
         <div className="relative pb-4 pr-4">
           <div className="absolute inset-0 top-6 left-6 border-4 border-[#f7941d] rounded-3xl" />
-          <img src={workImage} alt="Crystal Technology industrial products" className="relative w-full aspect-[4/3] object-cover rounded-3xl rounded-tl-none shadow-xl" />
+          <img src={Header1} alt="Crystal Technology industrial products" className="relative w-full aspect-[4/3] object-cover rounded-3xl rounded-tl-none shadow-xl" />
         </div>
         <div>
           <h2 className="text-3xl md:text-5xl font-bold text-[#0f2157] dark:text-white">Who We Are</h2>
@@ -56,14 +56,14 @@ const About_us = () => {
       {/* MISSION / VISION / VALUES */}
       <section className="max-w-7xl mx-auto px-6 pb-20">
         <div className="bg-white dark:bg-[#0f2157] border-2 border-[#f7941d] rounded-3xl overflow-hidden grid md:grid-cols-5">
-          <div className="md:col-span-2 flex flex-col bg-[#0f2157] text-white">
+          <div className="md:col-span-1 flex flex-col bg-[#0f2157] text-white">
             {values.map((item, i) => (
               <button
                 key={item.title}
                 type="button"
                 onClick={() => setActive(i)}
                 aria-pressed={active === i}
-                className={`flex items-center gap-4 text-left px-7 py-7 text-xl font-bold border-b border-white/15 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white ${
+                className={`flex items-center gap-4 text-left px-9 py-9 text-xl font-bold border-b border-white/15 transition-all focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white ${
                   active === i ? "bg-[#f7941d] text-[#0f2157] pl-10" : "hover:pl-10 hover:text-[#f7941d]"
                 }`}
               >
