@@ -2,6 +2,7 @@ import React from "react";
 import { FaWhatsapp } from "react-icons/fa";
 import crystal from "../../assets/crystal_tech_logo.png";
 import FloatingSocials from "./FloatingSocials";
+import { Phone, ArrowUpRight } from "lucide-react";
 
 const WHATSAPP = "919876543210";
 const MESSAGE = "Hello Crystal Technology, I would like to know more about your products.";
@@ -36,7 +37,6 @@ const columns = [
       { name: "Cookie Policy", href: "/cookie-policy" },
     ],
   },
-  
 ];
 
 const FooterColumn = ({ title, links }) => (
@@ -63,7 +63,6 @@ const Footer = () => (
   <>
     <footer className="relative overflow-hidden bg-white dark:bg-[#0f2157] border-b-4 border-[#f7941d]">
       <div className="max-w-[1400px] mx-auto px-5 sm:px-8 pt-16">
-
         {/* Call to action band */}
         <div className="relative overflow-hidden rounded-3xl bg-[#0f2157] dark:bg-white px-7 py-10 sm:px-12 flex flex-col md:flex-row md:items-center md:justify-between gap-7">
           <span className="absolute inset-y-0 left-0 w-2 bg-[#f7941d]" />
@@ -87,7 +86,7 @@ const Footer = () => (
         </div>
 
         {/* Brand and link columns */}
-        <div className="grid grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr] gap-x-8 gap-y-12 py-16">
+        <div className="grid grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr] gap-x-8 gap-y-12 py-16">
           <div className="col-span-2 lg:col-span-1">
             <a href="/" className="inline-block rounded-xl dark:bg-white dark:px-4 dark:py-3">
               <img src={crystal} alt="Crystal Technology" className="h-12 w-auto object-contain" />
@@ -115,6 +114,63 @@ const Footer = () => (
         </div>
       </div>
     </footer>
+
+    {/* Floating Call Button */}
+
+{/* Premium Floating Call Button */}
+
+<a
+  href="tel:+919876543210"
+  aria-label="Call Crystal Technology"
+  title="Call Crystal Technology"
+  className="group fixed bottom-24 right-5 sm:right-7 z-[999]
+    flex items-center gap-3
+    rounded-full border border-white/40
+    bg-gradient-to-r from-[#f7941d] to-[#ffad42]
+    py-2 pl-3 pr-5
+    shadow-[0_8px_30px_rgba(247,148,29,0.30)]
+    backdrop-blur-xl
+    transition-all duration-500 ease-out
+    hover:-translate-y-1 hover:scale-105
+    hover:shadow-[0_12px_35px_rgba(247,148,29,0.45)]
+    active:scale-95"
+>
+  {/* Phone Icon */}
+  <span className="relative flex h-11 w-11 items-center justify-center
+    rounded-full bg-[#0f2157] text-white
+    shadow-lg transition-all duration-300
+    group-hover:rotate-12 group-hover:scale-105"
+  >
+    <Phone size={22} strokeWidth={2.5} />
+
+    <span className="absolute right-1 top-1 h-2.5 w-2.5
+      rounded-full border-2 border-[#0f2157] bg-green-400"
+    />
+  </span>
+
+  {/* Button Text */}
+  <span className="flex flex-col leading-tight">
+    <span className="text-[10px] font-semibold uppercase
+      tracking-[0.15em] text-[#0f2157]/65"
+    >
+      Need Assistance?
+    </span>
+
+    <span className="mt-0.5 text-sm font-extrabold
+      tracking-wide text-[#0f2157]"
+    >
+      Call Us Now
+    </span>
+  </span>
+
+  {/* Hover Arrow */}
+  <span className="ml-1 text-[#0f2157] transition-transform
+    duration-300 group-hover:translate-x-1"
+  >
+    <ArrowUpRight size={18} />
+  </span>
+</a>
+
 
     {/* Floating WhatsApp button */}
     <a

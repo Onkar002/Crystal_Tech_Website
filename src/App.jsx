@@ -9,6 +9,7 @@ import {
 
 // Common layout (Navbar + Footer)
 import Layout from "./components/Common/Layout";
+import Topscrolling from "./components/Common/Topscrolling";
 
 // Home page sections
 import Home from "./components/home/Home";
@@ -20,7 +21,7 @@ import ProductsSection from "./components/home/Products_us";
 import Services_home from "./components/home/Services_home";
 
 import Testimonials from "./components/home/Testimonials";
-import Blogs from "./components/home/Blogs";
+import Blogs from "./components/Blogs";
 import FAQ from "./components/home/FAQ";
 
 // Main pages
@@ -45,6 +46,7 @@ function ScrollToTop() {
 function HomePage() {
   return (
     <>
+    <Topscrolling/>
       <Home />
       <Profile />
       <Ballpit />

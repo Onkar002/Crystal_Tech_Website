@@ -37,6 +37,7 @@ function Testimonials() {
         <p className="mx-auto mt-4 max-w-xl text-blue-100">
           What our customers say about our products and service.
         </p>
+        
       </section>
 
       <section className="mx-auto max-w-6xl px-5 py-12 md:py-16">

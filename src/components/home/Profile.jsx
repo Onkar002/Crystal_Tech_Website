@@ -64,12 +64,7 @@ const Profile = () => (
           </a>
         </div>
 
-        <Link
-          to="/contact"
-          className="mt-9 inline-flex items-center gap-3 bg-[#f7941d] text-[#0f2157] hover:bg-[#ffab47] px-7 py-4 rounded-lg font-bold transition-colors"
-        >
-          Get In Touch <ArrowRight size={18} />
-        </Link>
+       
       </div>
 
       {/* RIGHT: photo */}
