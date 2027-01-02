@@ -119,57 +119,62 @@ const Footer = () => (
 
 {/* Premium Floating Call Button */}
 
-<a
-  href="tel:+919876543210"
-  aria-label="Call Crystal Technology"
-  title="Call Crystal Technology"
-  className="group fixed bottom-24 right-5 sm:right-7 z-[999]
-    flex items-center gap-3
-    rounded-full border border-white/40
-    bg-gradient-to-r from-[#f7941d] to-[#ffad42]
-    py-2 pl-3 pr-5
-    shadow-[0_8px_30px_rgba(247,148,29,0.30)]
-    backdrop-blur-xl
-    transition-all duration-500 ease-out
-    hover:-translate-y-1 hover:scale-105
-    hover:shadow-[0_12px_35px_rgba(247,148,29,0.45)]
-    active:scale-95"
->
-  {/* Phone Icon */}
-  <span className="relative flex h-11 w-11 items-center justify-center
-    rounded-full bg-[#0f2157] text-white
-    shadow-lg transition-all duration-300
-    group-hover:rotate-12 group-hover:scale-105"
-  >
-    <Phone size={22} strokeWidth={2.5} />
-
-    <span className="absolute right-1 top-1 h-2.5 w-2.5
-      rounded-full border-2 border-[#0f2157] bg-green-400"
-    />
-  </span>
-
-  {/* Button Text */}
-  <span className="flex flex-col leading-tight">
-    <span className="text-[10px] font-semibold uppercase
-      tracking-[0.15em] text-[#0f2157]/65"
+   <a
+      href="tel:+919168169106"
+      aria-label="Call Crystal Technology"
+      title="Call Crystal Technology"
+      className="group fixed z-[999]
+        right-[calc(1rem+env(safe-area-inset-right,0px))]
+        bottom-[calc(5.5rem+env(safe-area-inset-bottom,0px))]
+        sm:right-[calc(1.75rem+env(safe-area-inset-right,0px))]
+        sm:bottom-[calc(6rem+env(safe-area-inset-bottom,0px))]
+        flex items-center gap-0 sm:gap-3
+        rounded-full border border-white/40
+        bg-gradient-to-r from-[#f7941d] to-[#ffad42]
+        p-1.5 sm:py-2 sm:pl-3 sm:pr-5
+        shadow-[0_8px_30px_rgba(247,148,29,0.30)]
+        backdrop-blur-xl
+        transition-all duration-500 ease-out
+        hover:-translate-y-1 hover:scale-105
+        hover:shadow-[0_12px_35px_rgba(247,148,29,0.45)]
+        active:scale-95
+        focus-visible:outline focus-visible:outline-4
+        focus-visible:outline-offset-2 focus-visible:outline-[#0f2157]
+        motion-reduce:transition-none motion-reduce:hover:transform-none
+        print:hidden"
     >
-      Need Assistance?
-    </span>
+      {/* Phone icon */}
+      <span
+        className="relative flex h-11 w-11 shrink-0 items-center justify-center
+          rounded-full bg-[#0f2157] text-white shadow-lg
+          transition-transform duration-300
+          group-hover:rotate-12 group-hover:scale-105"
+      >
+        <Phone className="h-5 w-5 sm:h-[22px] sm:w-[22px]" strokeWidth={2.5} />
+        <span
+          className="absolute right-1 top-1 h-2.5 w-2.5
+            rounded-full border-2 border-[#0f2157] bg-green-400"
+        />
+      </span>
 
-    <span className="mt-0.5 text-sm font-extrabold
-      tracking-wide text-[#0f2157]"
-    >
-      Call Us Now
-    </span>
-  </span>
+      {/* Text: hidden on phones */}
+      <span className="hidden sm:flex flex-col whitespace-nowrap leading-tight">
+        <span className="text-[10px] font-semibold uppercase tracking-[0.15em] text-[#0f2157]/80">
+          Need Assistance?
+        </span>
+        <span className="mt-0.5 text-sm lg:text-base font-extrabold tracking-wide text-[#0f2157]">
+          Call Us Now
+        </span>
+      </span>
 
-  {/* Hover Arrow */}
-  <span className="ml-1 text-[#0f2157] transition-transform
-    duration-300 group-hover:translate-x-1"
-  >
-    <ArrowUpRight size={18} />
-  </span>
-</a>
+      {/* Arrow: hidden on phones */}
+      <span
+        className="ml-1 hidden sm:block text-[#0f2157]
+          transition-transform duration-300 group-hover:translate-x-1"
+      >
+        <ArrowUpRight size={18} />
+      </span>
+    </a>
 
 
     {/* Floating WhatsApp button */}

@@ -3,7 +3,7 @@ import { Mail, MapPin, MessageCircle, Phone, Send } from "lucide-react";
 
 const phones = ["+91 91681 69106", "+91 93736 13692"];
 const emails = ["crystaltech83@gmail.com", "crystaltech13@gmail.com"];
-const whatsappNumber = "919168169106";
+const whatsappNumber = "091681 69106";
 const address =
   "survey No 27/1, Bhosle Industries, workshop unitNo 1, Ground floor, near Shree Control Chowk, Pune, Maharashtra 411041";
 const mapUrl =

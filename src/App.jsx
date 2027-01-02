@@ -32,6 +32,10 @@ import Services from "./components/Services";
 import Industries from "./components/Industries";
 import Contact from "./components/Contact_us";
 
+
+
+import AluminiumProfile from "./components/Page/AluminiumProfile";
+
 // Start each new page at the top
 function ScrollToTop() {
   const { pathname, search } = useLocation();
@@ -93,6 +97,12 @@ function App() {
           <Route path="/testimonials" element={<Testimonials />} />
           <Route path="/faq" element={<FAQ />} />
           <Route path="*" element={<NotFound />} />
+
+          // Inside your Routes:
+<Route
+  path="/aluminiumprofile"
+  element={<AluminiumProfile />}
+/>
         </Route>
       </Routes>
     </BrowserRouter>

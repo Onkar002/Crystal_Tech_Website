@@ -110,8 +110,7 @@ function Services_home() {
             <h2 className="text-xl font-bold">Contact Us</h2>
             <p className="flex items-start gap-3">
               <MapPin className="shrink-0 text-[#f7941d]" />
-              Yogita Heights, SR No 8/3, Ground Floor, Near Yogesh Washing Centre, Benkar
-              Mala, Pari Company Road, Dhayari, Pune, Maharashtra 411041
+           survey No 27/1, Bhosle Industries, workshop unitNo 1, Ground floor, near Shree Control Chowk, Pune, Maharashtra 411041
             </p>
             {phones.map((phone) => (
               <a key={phone} href={`tel:${phone.replace(/\s/g, "")}`} className="flex items-center gap-3 hover:text-[#f7941d]">
